@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "Hyosun Lee",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-pi-pico",
+      "id": "pico",
+      "top": 0,
+      "left": 0,
+      "attrs": { "env": "micropython-20241129-v1.24.1" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -92.8,
+      "left": -47.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 15.6,
+      "left": -82.6,
+      "attrs": { "color": "white" }
+    }
+  ],
+  "connections": [
+    [ "ldr1:VCC", "pico:3V3", "red", [ "h38.4", "v124.8" ] ],
+    [ "ldr1:GND", "pico:GND.7", "black", [ "h28.8", "v153.2" ] ],
+    [ "ldr1:AO", "pico:GP26", "green", [ "h19.2", "v114.5" ] ],
+    [ "pico:GND.3", "led1:C", "black", [ "h0" ] ],
+    [ "pico:GP8", "led1:A", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
